@@ -25,7 +25,7 @@ Verspätung je Unternehmen, gefolgt von der kleinsten Gesamtverspätung bei geha
   auf mindestens einem kleinen Netz ist es strikt besser als jede Zug-Reihenfolge (`tests/test_exact.py`).
 - **Deshalb gibt es eine fünfte Stufe, „Reihenfolge verbessert“.** Eine einfache Lokalsuche über die Reihenfolge der Zug-für-Zug-Planung schließt den größten Teil der Lücke des Erstanmelder-Prinzips
   (siehe Befunde). Ohne sie wäre der Vergleich gegen eine bewusst schwache Regel geführt worden.
-- **Der Optimum-Lauf wird bei 10 Zügen im Zeitfenster zäh:** in 16 von 20 Netzen bewiesen, bei 12 Zügen nur noch selten. Die Demo bietet deshalb 6 / 8 / 10 Züge, und alle Abstände zum Optimum stehen
+- **Der Optimum-Lauf wird bei 10 Zügen im Zeitfenster zäh:** in 16 von 20 Netzen bewiesen. Die Demo bietet deshalb höchstens 10 Züge (6 / 8 / 10), und alle Abstände zum Optimum stehen
   nur für Netze mit bewiesenem Optimum.
 - Port 8960 (8958 gehört dem Crew Pairing).
 
@@ -55,7 +55,7 @@ bewiesener fairer Lösung.
 |---|---|
 | Was kostet das Erstanmelder-Prinzip? (8 Züge) | **58 ± 8 %** mehr Gesamtverspätung als das Optimum. |
 | Und Vorrang für einen Operator? | **81 ± 10 %**; Vorrang für B 68 ± 8 %, für C 73 ± 8 %. |
-| Wie viel schließt eine verbesserte Reihenfolge? | Fast alles der Regel-Lücke: **16 ± 5 %** statt 58 %; bei 6 Zügen 12 ± 4 %, bei 10 Zügen 24 ± 4 %. Der Rest ist die Zug-für-Zug-Vergabe. |
+| Wie viel schließt eine verbesserte Reihenfolge? | Den größeren Teil der Regel-Lücke: **16 ± 5 %** statt 58 %; bei 6 Zügen 12 ± 4 %, bei 10 Zügen 24 ± 4 %. Wie viel vom Rest an der Zug-für-Zug-Vergabe liegt und wie viel daran, dass die Lokalsuche nicht die beste Reihenfolge findet, ist nicht getrennt gemessen. |
 | Was kostet Fairness? | **3.3 ± 1.0 %** über dem Optimum (8 Züge), in 14 von 20 Netzen unter 5 %; bei 6 Zügen 8.0 ± 3.8 %, bei 10 Zügen 4.2 ± 0.9 %. |
 | Wie ungleich verteilt Vorrang die Verspätung? | Spreizung der mittleren Verspätung zwischen den Operatoren **41.6 min** bei Vorrang für A gegen **5.7 min** bei der fairen Lösung (Erstanmelder 14.4 min, Optimum 12.6 min). |
 | Wirkt die Zugzahl? | Optimum der Gesamtverspätung im Mittel **47.5 / 93.5 / 151.4 min** bei 6 / 8 / 10 Zügen; Erstanmelder über Optimum 52 / 58 / 66 %. |
@@ -64,8 +64,9 @@ bewiesener fairer Lösung.
 
 ## Ehrliche Grenzen
 
-- Die Regeln vergeben die Trasse **Zug für Zug und ganz**; ein Fahrdienstleiter kann Züge in einzelnen Abschnitten verzahnen. Die Lücke des Erstanmelder-Prinzips ist deshalb eine Obergrenze dessen, was
-  Regeln kosten, die verbesserte Reihenfolge eine Untergrenze.
+- Die Regeln vergeben die Trasse **Zug für Zug und ganz**; ein Fahrdienstleiter kann Züge in einzelnen Abschnitten verzahnen. Der Abstand des Erstanmelder-Prinzips zum Optimum enthält deshalb beides,
+  die Reihenfolge und die Bindung an ganze Züge. Der Abstand der verbesserten Reihenfolge ist nur eine Obergrenze dafür, wie weit die beste Reihenfolge vom Optimum entfernt ist: Die Lokalsuche muss die
+  beste Reihenfolge nicht finden.
 - Synthetische Strecke: ein Zug fährt immer die ganze Strecke, Wunschabfahrten sind fest, die Ausweichgleise unbegrenzt, jede Verspätungsminute zählt für alle Unternehmen gleich, keine Fahrzeitreserven (die verteilt die [Fahrzeitreserve](https://github.com/sebastian-hanisch/fahrzeitreserve-demo)),
   keine Trassenpreise und keine Rechtslage. Die Zahlen belegen Größenordnungen auf diesen Netzen.
 - Fairness wird nur als Min-Max der **mittleren** Verspätung je Unternehmen gemessen; andere Gerechtigkeitsmaße (Anteil verspäteter Züge, längste Verspätung) wären ein Ausbau.

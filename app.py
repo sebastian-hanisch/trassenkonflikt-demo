@@ -73,7 +73,7 @@ init_session_state_defaults()
 with st.sidebar:
     st.header("⚙️ Einstellungen")
     st.select_slider("Züge", options=C.TRAINS_OPTIONS, key="trains_select",
-                     help=f"Zahl der Züge im Zeitfenster von {C.WINDOW} min auf der Strecke mit {C.N_SEG} Abschnitten (Stationen 0 bis {C.N_SEG}). Mit mehr Zügen nehmen die Konflikte stark zu.")
+                     help=f"Zahl der Züge im Zeitfenster von {C.WINDOW} min auf der Strecke mit {C.N_SEG} Abschnitten (Stationen 0 bis {C.N_SEG}). In der Messreihe wächst mit mehr Zügen die Gesamtverspätung im Optimum.")
     st.select_slider("Räumzeit je Abschnitt", options=C.CLEAR_OPTIONS, key="clear_select", format_func=lambda m: f"{m} min",
                      help="Zeit nach dem Verlassen eines Abschnitts, in der kein anderer Zug (gleich welcher Richtung) einfahren darf.")
     st.slider("Anteil der Züge von Operator A (%)", C.SHARE_OPTIONS[0], C.SHARE_OPTIONS[-1], step=C.SHARE_OPTIONS[1] - C.SHARE_OPTIONS[0], key="share_select",
@@ -108,7 +108,7 @@ m3, m4 = st.columns(2)
 m1.metric("Optimum: Gesamtverspätung", f"{opt['total']} min", delta=None if run["proven"] else "nicht bewiesen", delta_color="off",
           help="Kleinste Summe der Verspätungen aller Züge (CP-SAT). Verspätung = Ankunft am Ziel minus Wunschabfahrt minus ungestörte Fahrzeit.")
 m2.metric("Erstanmelder (FCFS)", f"{results['fcfs']['metrics']['total']} min", delta=f"{over_opt_pct(run, 'fcfs'):+.0f} % gegen Optimum", delta_color="inverse",
-          help="Die Trassenvergabe in der Reihenfolge der Anmeldung (Wunschabfahrt); jeder Zug nimmt auf jedem Abschnitt die früheste freie Lage.")
+          help="Die Trassenvergabe in der Reihenfolge der Wunschabfahrt (die Demo setzt sie mit der Anmeldereihenfolge gleich); jeder Zug nimmt auf jedem Abschnitt die früheste freie Lage.")
 m3.metric("Reihenfolge verbessert", f"{results['search']['metrics']['total']} min", delta=f"{over_opt_pct(run, 'search'):+.0f} % gegen Optimum", delta_color="inverse",
           help="Lokalsuche über die Reihenfolge der Serienplanung, Start bei Erstanmelder.")
 m4.metric("Fair (Min-Max, dann Summe)", f"{results['fair']['metrics']['total']} min", delta=f"{price['pct']:+.1f} % gegen Optimum", delta_color="inverse",
@@ -206,7 +206,7 @@ with st.expander("🔧 Wie wir das erreichen – vollständiger Methodenvergleic
                 e3.metric("Status", "bewiesen optimal" if r["status"] == "OPTIMAL" else "Zeitlimit")
                 e4.metric("Rechenzeit", f"{r['time']:.1f} s")
                 if r["status"] != "OPTIMAL":
-                    st.info("Das Optimum ist nicht bewiesen: ab etwa 10 bis 12 Zügen im Zeitfenster wächst die Rechenzeit stark. Die Lösung ist die beste gefundene, die Schranke zeigt, wie weit sie höchstens vom Optimum entfernt ist.")
+                    st.info("Das Optimum ist nicht bewiesen: Die Rechenzeit wächst mit der Zahl der Züge (siehe Reiter Messreihe). Die Lösung ist die beste gefundene, die Schranke zeigt, wie weit sie höchstens vom Optimum entfernt ist.")
         elif ex:
             st.caption("Die Einstellungen haben sich seit dem letzten Lauf geändert - bitte erneut lösen.")
         st.caption("Das Optimum der fairen Lösung wird in zwei Stufen gerechnet: erst die kleinste größte mittlere Verspätung (ganzzahlig aufgerundet), dann die kleinste Summe unter dieser Grenze.")
